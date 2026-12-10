@@ -1,4 +1,4 @@
-# Jefepassives
+# Jefepassives v1.3.1
 
 A community collection of passive weapons made for our YouTuber Jefepato!
 
@@ -53,29 +53,3 @@ Optional Chronobeacons behavior with Memhack v1.3+
 | Taunting Field | Truelch | `Jefepassives_TauntingField` |
 | The Power of Love | Hedera | `Jefepassives_Love` |
 | Water-Former | Truelch | `Jefepassives_Waterfall` |
-
-# Releases 
-
-## 1.3
-* Added 6 new passives by Hedera
-
-Released: 10/26/2026
-
-## 1.2
-
-* Finally implemented the weeks-old fix for the Concussors, making them finally available
-
-Released: 9/20/2026
-
-## 1.1
-
-* Critical fixes for RST Decoys for the final mission potentially causing massive grid damage
-* Minor fixes for flying enemies and migratory evoker allowing them to go onto water/hole tiles
-
-Released: 9/2/2026
-
-## 1.0
-
-Initial release!
-
-Released: 7/26/2026

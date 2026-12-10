@@ -64,11 +64,12 @@ function Jefepassives_MigratoryEvoker:getReachableMigrationSpaces(pawn, maxSteps
 	local start = pawn:GetSpace()
 	-- default behavior is flying can pass through enemies, ground units cannot
 	local passable = boardUtils.makeGenericMatcher(pawn, "default")
-	-- land only on valid empty tiles using default behavior
-	local stoppableMatcher = boardUtils.makeGenericMatcher(pawn, "any")
+	-- Terrain only matching. We handle pawns later in the migration loop since
+	-- they can change locations
+	local terrainStoppable = boardUtils.makeGenericMatcher(pawn, "none")
 
 	local function stoppable(point, hash)
-		if not stoppableMatcher(point, hash) then
+		if not terrainStoppable(point, hash) then
 			return false
 		end
 		return not occupied[hash]
@@ -243,30 +244,30 @@ function Jefepassives_MigratoryEvoker:addMigrationMoves(effect)
 		for y = 0, size.y - 1 do
 			local space = Point(x, y)
 			if Board:IsValid(space) then
-				local hash = boardUtils.getSpaceHash(space)
 				local pawn = Board:GetPawn(space)
 				local pawnId = pawn and pawn:GetId()
 
 				if pawn and pawn:GetTeam() == TEAM_ENEMY and not processedPawns[pawnId]
 						and Board:IsPawnAlive(pawnId) and not pawn:IsDead() and
-						not pawn:IsFrozen() then
+						not pawn:IsFrozen() and pawn:GetSpace() == space then
+					local from = pawn:GetSpace()
+					local fromHash = boardUtils.getSpaceHash(from)
 					local maxSteps = self:getMigrationSpeed(pawn)
 					local destination = self:getMigrationDestination(
 							pawn, MIGRATION_DIRECTION, maxSteps, occupied)
 
 					if destination then
-						self:addMigrationMove(effect, pawn, space, destination)
-						occupied[hash] = nil
+						self:addMigrationMove(effect, pawn, from, destination)
+						occupied[fromHash] = nil
 						if self.Debug then
-							LOG("moved pawn " .. pawn:GetType() .. " from " .. space:GetString() .. " to " .. destination:GetString())
+							LOG("moved pawn " .. pawn:GetType() .. " from " .. from:GetString() .. " to " .. destination:GetString())
 						end
 
 						local destHash = boardUtils.getSpaceHash(destination)
 						occupied[destHash] = pawnId
 						anyMoved = true
-					end
-					if self.Debug then
-						LOG("processed pawn " .. pawn:GetType() .. " at " .. space:GetString())
+					elseif self.Debug then
+						LOG("no migration for pawn " .. pawn:GetType() .. " at " .. from:GetString())
 					end
 					processedPawns[pawnId] = true
 				end

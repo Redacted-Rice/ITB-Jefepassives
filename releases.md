@@ -4,11 +4,12 @@ Latest release: 1.3.1
 
 ## 1.3.1
 
-Released: 12/XX/2026
+Released: 12/11/2026
 
 ### Notes
 
 * Migratory Evoker fix - `stacked` Vek not migrating into spaced moved from by other vek in the same migration pass
+* Updated many supporting libs to bring in various minor fixes
 
 ## 1.3.0
 

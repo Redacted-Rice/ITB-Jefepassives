@@ -1,7 +1,7 @@
 --[[
 PawnTypeUtils - functions to allow determining more detailed pawn types
 
-Libs Wiki: https://github.com/Redacted-Rice/ITB-RedactedRiceMods/wiki
+Wiki: https://github.com/Redacted-Rice/ITB-RedactedRiceMods/wiki/%5BLib%5D-PawnTypeUtils
 
 Author: Das Keifer of Redacted Rice
 Discord Server: https://discord.gg/CNjTVrpN4v
@@ -10,7 +10,7 @@ Builds on top of easy edit to allow determining in game what spawn
 category a pawn belongs to
 ]]
 
-local VERSION = "1.1.1"
+local VERSION = "1.1.2"
 
 -- Version check
 local isNewestVersion = false
@@ -53,7 +53,14 @@ if isNewestVersion then
 
 	--- Check if a base ID is in a specific category of an enemy list.
 	function PawnTypeUtils.isInSpawnCategory(enemyList, baseId, category)
-		for _, id in ipairs(enemyList.enemies[category]) do
+		-- Not every enemy list defines every category (e.g. custom lists), so guard
+		-- against a missing category instead of erroring
+		local categoryList = enemyList and enemyList.enemies and enemyList.enemies[category]
+		if not categoryList then
+			return false
+		end
+
+		for _, id in ipairs(categoryList) do
 			if id == baseId then
 				return true
 			end

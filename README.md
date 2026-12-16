@@ -1,4 +1,4 @@
-# Jefepassives v1.3.1
+# Jefepassives v1.3.2
 
 A community collection of passive weapons made for our YouTuber Jefepato!
 
@@ -27,7 +27,7 @@ Place the `Jefepassives` folder in `Into the Breach/mods/`. When you open the fo
 - ModLoaderExt 1.24+
 - EasyEdit 2.0.8+
 
-Optional Chronobeacons behavior with Memhack v1.3+
+Chrono Beacons moved to Redacted Rice **Memhack Weapons** (`MemhackWeapons_ChronoBeacons`).
 
 ## Passives
 
@@ -36,7 +36,6 @@ Optional Chronobeacons behavior with Memhack v1.3+
 | A.C.I.D. Rain | Truelch | `Jefepassives_AcidRain` |
 |Acidifier| Hedera | `Jefepassives_Acidifier` |
 | Awkwardness Inducer | Tatu | `Jefepassives_Awkwardness` |
-| Chrono Beacons | Das Keifer | `Jefepassives_RstDecoy` |
 | Data-Link | Truelch | `Jefepassives_AlignedRadar` |
 | Experimental Swapper | Truelch | `Jefepassives_RandomSwap` |
 | Friction Amp | Hedera | `Jefepassives_Friction` |

@@ -6,7 +6,6 @@ modApi:appendAsset("img/weapons/passives/passive_acid_rain.png",            reso
 modApi:appendAsset("img/weapons/passives/passive_acidifier.png",            resourcePath.."img/weapons/passives/passive_acidifier.png")
 modApi:appendAsset("img/weapons/passives/passive_aligned_radar.png",        resourcePath.."img/weapons/passives/passive_aligned_radar.png")
 modApi:appendAsset("img/weapons/passives/passive_cancel_nearby_attack.png", resourcePath.."img/weapons/passives/passive_cancel_nearby_attack.png")
-modApi:appendAsset("img/weapons/passives/passive_chrono_homing.png",        resourcePath.."img/weapons/passives/passive_chrono_homing.png")
 modApi:appendAsset("img/weapons/passives/passive_combo_mines.png",          resourcePath.."img/weapons/passives/passive_combo_mines.png")
 modApi:appendAsset("img/weapons/passives/passive_deploy_items.png",         resourcePath.."img/weapons/passives/passive_deploy_items.png")
 modApi:appendAsset("img/weapons/passives/passive_friction_amp.png",         resourcePath.."img/weapons/passives/passive_friction_amp.png")
@@ -44,7 +43,6 @@ modApi:appendAsset("img/units/aliens/radiotower_a.png", 			resourcePath .."img/u
 modApi:appendAsset("img/units/aliens/radiotower_ns.png", 			resourcePath .."img/units/passive/radiotower_ns.png")
 modApi:appendAsset("img/units/aliens/radiotower_d.png", 			resourcePath .."img/units/passive/radiotower_d.png")
 
-modApi:appendAsset("img/effects/chrono_debris.png",          resourcePath .."img/effects/chrono_debris.png")
 modApi:appendAsset("img/effects/particle_scrap.png",         resourcePath .."img/effects/particle_scrap.png")
 modApi:appendAsset("img/effects/particle_spark.png",         resourcePath .."img/effects/particle_spark.png")
 modApi:appendAsset("img/effects/flying_duck.png",            resourcePath .."img/effects/flying_duck.png")
